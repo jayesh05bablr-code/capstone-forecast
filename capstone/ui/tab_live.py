@@ -42,7 +42,25 @@ def _nse(symbols: tuple[str, ...]):
         indices = {name: found[name] for name in INDICES if name in found}
     except Exception:
         pass
+    from capstone import yahoo_live  # NSE's live feed is empty or down: Yahoo Finance stands in
+    if not quotes:
+        quotes = yahoo_live.quotes(list(symbols))
+    if not indices:
+        try:
+            indices = yahoo_live.indices(INDICES)
+        except Exception:
+            indices = {}
     return quotes, indices
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def _feed_note() -> str:
+    """Why NSE's live feed is not in use, in one sentence ("" when it is fine)."""
+    try:
+        from capstone import nse_mcp
+        return nse_mcp.feed_down_note()
+    except Exception:
+        return ""
 
 
 SHORT = {"NIFTY FIN SERVICE": "NIFTY FIN SERVICES", "NIFTY MIDCAP 100": "MIDCAP 100"}
@@ -155,11 +173,16 @@ def _body(preds: pd.DataFrame) -> None:
     quotes, indices = _nse(tuple(preds["symbol"]))
     now = live.now_ist()
     mkt = market_calendar.status(now)
-    sources = " and ".join((["NSE"] if quotes else []) + ([source] if bars else [])) or "no live source answered"
+    from_yahoo = any((q or {}).get("source") == "Yahoo" for q in quotes.values())
+    quote_src = ("Yahoo Finance" if from_yahoo else "NSE") if quotes else None
+    sources = " and ".join(([quote_src] if quote_src else []) + ([source] if bars else [])) or "no live source answered"
     _header(mkt, now, f"sources: {sources}")
 
     st.markdown('<div class="p8-h">Indices</div><div class="p8-cap">NSE\'s own feed, 1–3 minutes behind the '
                 'exchange; the bar shows where the index sits in today\'s range</div>', unsafe_allow_html=True)
+    feed_note = _feed_note() if (from_yahoo or not quotes or not indices) else ""
+    if feed_note:
+        st.warning(feed_note)
     if indices:
         st.markdown(index_tiles(indices), unsafe_allow_html=True)
     else:
@@ -171,7 +194,7 @@ def _body(preds: pd.DataFrame) -> None:
     if tiles:
         st.markdown(tiles, unsafe_allow_html=True)
     if not quotes:
-        st.info("NSE's live feed (mcp.nseindia.in) did not answer just now, so prices are from Yahoo Finance only.")
+        st.info("Neither NSE's live feed nor Yahoo Finance gave a quote just now; prices are from the 1-minute candles only.")
     table = live.quote_table(preds, quotes)
     if len(table):
         with st.expander("Open, high, low, volume and forecast check for each stock"):

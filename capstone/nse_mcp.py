@@ -224,3 +224,39 @@ def reachable() -> bool:
         return True
     except NseMcpError:
         return False
+
+
+_feed_status: dict = {"at": 0.0, "val": None}
+
+
+def live_feed_status(max_age: float = 60) -> dict:
+    """Is NSE's live price feed serving data? {"ok": bool, "last": str, "reachable": bool}, cached 60 s.
+
+    NSE's live server can be up while its price crawler is not running: every quote then answers
+    "No allstocks data available". cm_get_allstocks_status tells the two apart.
+    """
+    if _feed_status["val"] is not None and time.time() - _feed_status["at"] < max_age:
+        return _feed_status["val"]
+    try:
+        res = _session("market").request("tools/call", {"name": "cm_get_allstocks_status", "arguments": {}},
+                                          retries=1)
+        text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+        info = json.loads(text) if text.strip().startswith("{") else {}
+        val = {"ok": bool(info.get("available")), "last": str(info.get("lastCrawled") or "unknown"),
+               "reachable": True}
+    except (NseMcpError, ValueError):
+        val = {"ok": False, "last": "unknown", "reachable": False}
+    _feed_status.update(at=time.time(), val=val)
+    return val
+
+
+def feed_down_note() -> str:
+    """One sentence for the pages when NSE's live feed is not serving prices ("" when it is)."""
+    s = live_feed_status()
+    if s["ok"]:
+        return ""
+    if not s["reachable"]:
+        return "NSE's live server (mcp.nseindia.in) could not be reached, so live prices come from Yahoo Finance."
+    since = "has not updated today" if s["last"] in ("never", "unknown") else f"last updated {s['last']}"
+    return (f"NSE's live price feed is down on NSE's side (their server is up but its price feed {since}), "
+            "so live prices come from Yahoo Finance, which can lag by a few minutes.")
