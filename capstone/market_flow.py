@@ -108,7 +108,17 @@ def fetch_quotes(symbols: list[str]) -> pd.DataFrame:
         parts = list(ex.map(_by_prefix, sessions, groups, [wanted] * WORKERS))
     rows = [r for part in parts for r in part if r.get("symbol") in wanted and r.get("series", "EQ") in ("EQ", "BE")]
     if not rows:
+        # NSE's live feed is empty (its crawler is down) or unreachable: use Yahoo Finance instead.
+        from . import yahoo_live
+        try:
+            alt = yahoo_live.universe_quotes(list(symbols))
+        except Exception:
+            alt = pd.DataFrame()
+        if len(alt):
+            _latest["source"] = "Yahoo"
+            return alt
         return pd.DataFrame(columns=["symbol", *FIELDS.values()])
+    _latest["source"] = "NSE"
     raw = pd.DataFrame(rows).drop_duplicates("symbol")
     extra = [c for c in EXTRA_FIELDS if c in raw]
     df = raw[["symbol", *FIELDS, *extra]].rename(columns={**FIELDS, **EXTRA_FIELDS})
@@ -116,7 +126,7 @@ def fetch_quotes(symbols: list[str]) -> pd.DataFrame:
     return df
 
 
-_latest: dict = {"quotes": None, "at": 0.0, "busy": False, "prev": None, "prev_at": 0.0}
+_latest: dict = {"quotes": None, "at": 0.0, "busy": False, "prev": None, "prev_at": 0.0, "source": "NSE"}
 _latest_lock = threading.Lock()
 
 

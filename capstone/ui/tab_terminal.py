@@ -266,8 +266,12 @@ def render(preds: pd.DataFrame, story: dict | None) -> None:
         _forecast(preds, story)
         return
     as_of = snap["as_of"].max()
+    yahoo = market_flow._latest.get("source") == "Yahoo"
+    if yahoo:
+        st.warning(tab_live._feed_note() or "NSE's live feed has no prices right now, so these come from Yahoo "
+                   "Finance (traded value is estimated as price x volume).")
     c3.markdown(f'<div style="text-align:right;font-size:.76rem;opacity:.7;padding-top:30px">{len(snap)} stocks · '
-                f'NSE feed as of {pd.Timestamp(as_of):%d %b %Y %H:%M} IST · hover a box for details</div>',
+                f'{"Yahoo Finance" if yahoo else "NSE feed"} as of {pd.Timestamp(as_of):%d %b %Y %H:%M} IST · hover a box for details</div>',
                 unsafe_allow_html=True)
     pu = pulse(snap)
     dark = True  # terminal-style dark tiles in both themes, so the white labels always read
@@ -278,7 +282,8 @@ def render(preds: pd.DataFrame, story: dict | None) -> None:
                     unsafe_allow_html=True)
         st.plotly_chart(heat_map(snap, size_by, dark, height=600 if uni_name != "NIFTY 50" else 520),
                         use_container_width=True, config=STATIC, key="tm_heat")
-        st.markdown(legend_bar() + src("NSE live feed", as_of, live=True), unsafe_allow_html=True)
+        st.markdown(legend_bar() + src("Yahoo Finance (NSE feed down)" if yahoo else "NSE live feed", as_of, live=True),
+                    unsafe_allow_html=True)
     with right:
         _pulse_card(snap, pu, uni_name, as_of)
 

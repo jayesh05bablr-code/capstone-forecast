@@ -78,7 +78,14 @@ def live_indices() -> dict:
     try:
         from capstone import nse_mcp
         groups = nse_mcp.call("market", "cm_get_live_indices", {"group": "", "nameFilter": ""}) or {}
-        return {i["indexName"]: i for g in (groups.get("indices") or {}).values() for i in g if i.get("indexName")}
+        found = {i["indexName"]: i for g in (groups.get("indices") or {}).values() for i in g if i.get("indexName")}
+    except Exception:
+        found = {}
+    if found:
+        return found
+    from capstone import yahoo_live  # NSE's index feed is empty or down: Yahoo Finance stands in
+    try:
+        return yahoo_live.indices(list(dict.fromkeys(RIBBON_INDICES + list(yahoo_live.INDEX_TICKERS))))
     except Exception:
         return {}
 

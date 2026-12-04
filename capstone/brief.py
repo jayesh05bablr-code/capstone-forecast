@@ -71,7 +71,10 @@ def nifty_live() -> dict | None:
         res = nse_mcp.call("market", "cm_get_index_quote", {"indexName": "NIFTY 50"}) or {}
         ix = res.get("index") or {}
         if ix.get("last") is None:
-            return None
+            from capstone import yahoo_live  # NSE's index feed is empty or down: Yahoo Finance stands in
+            ix = yahoo_live.indices(["NIFTY 50"]).get("NIFTY 50") or {}
+            if ix.get("last") is None:
+                return None
         return {"last": ix["last"], "pct": ix.get("percChange"), "prev": ix.get("previousClose"),
                 "time": ix.get("timeVal") or res.get("nseTimestamp"),
                 "chg_1m": ((ix.get("comparisons") or {}).get("oneMonthAgo") or {}).get("changePct")}
