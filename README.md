@@ -29,6 +29,16 @@ walk-forward on real minute data with full NSE intraday charges, spread and slip
 (virtual money) account for scalps. On the data tested so far **no setup made money after costs**; see
 [SCALPING_RESULTS.md](SCALPING_RESULTS.md). The older opening-range planner is one of the page's views.
 
+## Paper trading with a morning playbook
+
+**Paper trading (practice)** is a full practice order screen: buy/sell, quantity, intraday (MIS, 5x margin) or
+delivery (CNC), market / limit / SL / SL-M, stop-loss and target, margin required and itemised charges, then positions,
+orders and P&L, with fills at real NSE prices, stop-first fills and the 15:20 auto square-off. Nothing is sent to a broker.
+A guided **morning playbook** says when to trade and when to sit out (most days), which stocks, where the stop goes,
+how many shares, and when to stop for the day. Its rule ("panic-open rebound") made money after full charges in a
+walk-forward test on the NIFTY 50; the evidence and its weaknesses are in [PLAYBOOK_RESULTS.md](PLAYBOOK_RESULTS.md).
+It is not a promise of profit, and at small sizes the rupee amounts are small.
+
 ## How it works
 
 [![How the platform works: data sources feed the model, the model feeds the Streamlit app, and code flows from VS Code through GitHub to Streamlit Cloud](docs/pipeline_diagram.png)](docs/pipeline_diagram.png)

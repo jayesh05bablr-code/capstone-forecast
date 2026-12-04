@@ -1,0 +1,373 @@
+{
+ "daily": {
+  "summary": {
+   "trades": 249,
+   "signal_days": 125,
+   "first": "2022-01-06",
+   "last": "2026-11-20",
+   "win_rate_pct": 54.61847389558233,
+   "avg_gross_pct": 0.6511521366171398,
+   "avg_cost_pct": 0.2060452,
+   "avg_net_pct": 0.44510693661713974,
+   "ci_low_pct": 0.2082591374346523,
+   "ci_high_pct": 0.6738552252981382,
+   "worst_pct": -5.288061842360621,
+   "best_pct": 8.828222712772575,
+   "stopped_pct": 11.646586345381527,
+   "total_rupees": 5541.581360883389,
+   "notional": 5000.0,
+   "max_drawdown_rupees": -844.312940758291,
+   "signal_days_per_month": 2.138842046093311,
+   "trades_per_month": 4.2605733558178756,
+   "edge": true,
+   "verdict": "Made money after all charges in this test (not a promise)"
+  },
+  "by_year": [
+   {
+    "Year": 2022,
+    "Trades": 104,
+    "Win rate %": 47.115,
+    "Avg after costs %": 0.22
+   },
+   {
+    "Year": 2023,
+    "Trades": 17,
+    "Win rate %": 64.706,
+    "Avg after costs %": 0.72
+   },
+   {
+    "Year": 2024,
+    "Trades": 30,
+    "Win rate %": 53.333,
+    "Avg after costs %": 0.498
+   },
+   {
+    "Year": 2025,
+    "Trades": 30,
+    "Win rate %": 76.667,
+    "Avg after costs %": 0.966
+   },
+   {
+    "Year": 2026,
+    "Trades": 68,
+    "Win rate %": 54.412,
+    "Avg after costs %": 0.468
+   }
+  ]
+ },
+ "baseline_every_day": {
+  "summary": {
+   "trades": 61276,
+   "signal_days": 1234,
+   "first": "2021-12-07",
+   "last": "2026-12-04",
+   "win_rate_pct": 40.75331287943077,
+   "avg_gross_pct": -0.04114973179213124,
+   "avg_cost_pct": 0.2060452,
+   "avg_net_pct": -0.24719493179213126,
+   "ci_low_pct": -0.2572009147002867,
+   "ci_high_pct": -0.23677372790686987,
+   "worst_pct": -33.56705164996487,
+   "best_pct": 18.90749191790391,
+   "stopped_pct": 0.0,
+   "total_rupees": -757355.8320247317,
+   "notional": 5000.0,
+   "max_drawdown_rupees": -757850.3896917768,
+   "signal_days_per_month": 20.60502468458585,
+   "trades_per_month": 1023.171387822271,
+   "edge": false,
+   "verdict": "Lost money after charges"
+  },
+  "by_year": [
+   {
+    "Year": 2021,
+    "Trades": 931,
+    "Win rate %": 41.89,
+    "Avg after costs %": -0.291
+   },
+   {
+    "Year": 2022,
+    "Trades": 12152,
+    "Win rate %": 42.117,
+    "Avg after costs %": -0.256
+   },
+   {
+    "Year": 2023,
+    "Trades": 12093,
+    "Win rate %": 39.634,
+    "Avg after costs %": -0.249
+   },
+   {
+    "Year": 2024,
+    "Trades": 12300,
+    "Win rate %": 39.374,
+    "Avg after costs %": -0.292
+   },
+   {
+    "Year": 2025,
+    "Trades": 12450,
+    "Win rate %": 40.876,
+    "Avg after costs %": -0.216
+   },
+   {
+    "Year": 2026,
+    "Trades": 11350,
+    "Win rate %": 41.753,
+    "Avg after costs %": -0.218
+   }
+  ]
+ },
+ "baseline_signal_days_all_stocks": {
+  "summary": {
+   "trades": 6243,
+   "signal_days": 126,
+   "first": "2021-12-20",
+   "last": "2026-11-20",
+   "win_rate_pct": 48.406214960756046,
+   "avg_gross_pct": 0.13758449266225795,
+   "avg_cost_pct": 0.2060452,
+   "avg_net_pct": -0.06846070733774205,
+   "ci_low_pct": -0.10447649925664396,
+   "ci_high_pct": -0.031168365219278463,
+   "worst_pct": -33.56705164996487,
+   "best_pct": 11.673069102812677,
+   "stopped_pct": 0.0,
+   "total_rupees": -21370.00979547618,
+   "notional": 5000.0,
+   "max_drawdown_rupees": -21674.375530607493,
+   "signal_days_per_month": 2.1355456570155904,
+   "trades_per_month": 105.81120267260579,
+   "edge": false,
+   "verdict": "Lost money after charges"
+  },
+  "by_year": [
+   {
+    "Year": 2021,
+    "Trades": 49,
+    "Win rate %": 12.245,
+    "Avg after costs %": -1.707
+   },
+   {
+    "Year": 2022,
+    "Trades": 2548,
+    "Win rate %": 47.096,
+    "Avg after costs %": -0.144
+   },
+   {
+    "Year": 2023,
+    "Trades": 446,
+    "Win rate %": 49.776,
+    "Avg after costs %": -0.063
+   },
+   {
+    "Year": 2024,
+    "Trades": 750,
+    "Win rate %": 48.533,
+    "Avg after costs %": 0.01
+   },
+   {
+    "Year": 2025,
+    "Trades": 750,
+    "Win rate %": 58.533,
+    "Avg after costs %": 0.337
+   },
+   {
+    "Year": 2026,
+    "Trades": 1700,
+    "Win rate %": 46.529,
+    "Avg after costs %": -0.124
+   }
+  ]
+ },
+ "hourly": {
+  "summary": {
+   "trades": 130,
+   "signal_days": 65,
+   "first": "2023-12-21",
+   "last": "2026-11-20",
+   "win_rate_pct": 60.76923076923077,
+   "avg_gross_pct": 0.901437782863831,
+   "avg_cost_pct": 0.20604519999999996,
+   "avg_net_pct": 0.695392582863831,
+   "ci_low_pct": 0.3729648872895504,
+   "ci_high_pct": 1.0089988504389575,
+   "worst_pct": -4.098682025962748,
+   "best_pct": 6.549859548047925,
+   "stopped_pct": 10.0,
+   "total_rupees": 4520.051788614901,
+   "notional": 5000.0,
+   "max_drawdown_rupees": -683.2441173329667,
+   "signal_days_per_month": 1.8578403755868547,
+   "trades_per_month": 3.7156807511737093,
+   "edge": true,
+   "verdict": "Made money after all charges in this test (not a promise)"
+  },
+  "by_year": [
+   {
+    "Year": 2023,
+    "Trades": 2,
+    "Win rate %": 100.0,
+    "Avg after costs %": 1.867
+   },
+   {
+    "Year": 2024,
+    "Trades": 30,
+    "Win rate %": 63.333,
+    "Avg after costs %": 0.585
+   },
+   {
+    "Year": 2025,
+    "Trades": 30,
+    "Win rate %": 70.0,
+    "Avg after costs %": 0.88
+   },
+   {
+    "Year": 2026,
+    "Trades": 68,
+    "Win rate %": 54.412,
+    "Avg after costs %": 0.628
+   }
+  ]
+ },
+ "walk_forward": {
+  "summary": {
+   "trades": 78,
+   "signal_days": 34,
+   "first": "2024-12-19",
+   "last": "2026-09-24",
+   "win_rate_pct": 56.41025641025641,
+   "avg_gross_pct": 0.917536045469285,
+   "avg_cost_pct": 0.20604519999999996,
+   "avg_net_pct": 0.711490845469285,
+   "ci_low_pct": 0.2279116005427923,
+   "ci_high_pct": 1.1959180403643208,
+   "worst_pct": -5.117270407631165,
+   "best_pct": 6.549859548047925,
+   "stopped_pct": 6.41025641025641,
+   "total_rupees": 2774.814297330211,
+   "notional": 5000.0,
+   "max_drawdown_rupees": -647.0606902230854,
+   "signal_days_per_month": 1.607080745341615,
+   "trades_per_month": 3.686832298136646,
+   "edge": true,
+   "verdict": "Made money after all charges in this test (not a promise)"
+  },
+  "by_year": [
+   {
+    "Year": 2024,
+    "Trades": 2,
+    "Win rate %": 100.0,
+    "Avg after costs %": 3.557
+   },
+   {
+    "Year": 2025,
+    "Trades": 33,
+    "Win rate %": 57.576,
+    "Avg after costs %": 0.529
+   },
+   {
+    "Year": 2026,
+    "Trades": 43,
+    "Win rate %": 53.488,
+    "Avg after costs %": 0.719
+   }
+  ]
+ },
+ "five_min_0915": {
+  "summary": {
+   "trades": 8,
+   "signal_days": 4,
+   "first": "2026-09-11",
+   "last": "2026-11-20",
+   "win_rate_pct": 75.0,
+   "avg_gross_pct": 1.127366482524403,
+   "avg_cost_pct": 0.20604519999999998,
+   "avg_net_pct": 0.9213212825244028,
+   "ci_low_pct": 0.15930749385548498,
+   "ci_high_pct": 1.7450702175813366,
+   "worst_pct": -0.8471917208372546,
+   "best_pct": 3.4523570038567586,
+   "stopped_pct": 0.0,
+   "total_rupees": 368.5285130097611,
+   "notional": 5000.0,
+   "max_drawdown_rupees": -42.35958604186273,
+   "signal_days_per_month": 1.7394285714285713,
+   "trades_per_month": 3.4788571428571426,
+   "edge": false,
+   "verdict": "Too few trades to judge (need 30)"
+  },
+  "by_year": [
+   {
+    "Year": 2026,
+    "Trades": 8,
+    "Win rate %": 75.0,
+    "Avg after costs %": 0.921
+   }
+  ]
+ },
+ "five_min_0920": {
+  "summary": {
+   "trades": 8,
+   "signal_days": 4,
+   "first": "2026-09-11",
+   "last": "2026-11-20",
+   "win_rate_pct": 75.0,
+   "avg_gross_pct": 1.1342283689685844,
+   "avg_cost_pct": 0.20604519999999998,
+   "avg_net_pct": 0.9281831689685844,
+   "ci_low_pct": 0.40406582638158506,
+   "ci_high_pct": 1.4688390574109602,
+   "worst_pct": -0.1938866525411374,
+   "best_pct": 2.675783421425053,
+   "stopped_pct": 0.0,
+   "total_rupees": 371.2732675874338,
+   "notional": 5000.0,
+   "max_drawdown_rupees": -12.393475348973602,
+   "signal_days_per_month": 1.7394285714285713,
+   "trades_per_month": 3.4788571428571426,
+   "edge": false,
+   "verdict": "Too few trades to judge (need 30)"
+  },
+  "by_year": [
+   {
+    "Year": 2026,
+    "Trades": 8,
+    "Win rate %": 75.0,
+    "Avg after costs %": 0.928
+   }
+  ]
+ },
+ "five_min_0930": {
+  "summary": {
+   "trades": 8,
+   "signal_days": 4,
+   "first": "2026-09-11",
+   "last": "2026-11-20",
+   "win_rate_pct": 75.0,
+   "avg_gross_pct": 1.0001557272289436,
+   "avg_cost_pct": 0.20604519999999998,
+   "avg_net_pct": 0.7941105272289436,
+   "ci_low_pct": 0.35955514656778415,
+   "ci_high_pct": 1.2688618713309128,
+   "worst_pct": -0.33692780399476413,
+   "best_pct": 2.406444573656956,
+   "stopped_pct": 0.0,
+   "total_rupees": 317.6442108915774,
+   "notional": 5000.0,
+   "max_drawdown_rupees": -16.84639019973821,
+   "signal_days_per_month": 1.7394285714285713,
+   "trades_per_month": 3.4788571428571426,
+   "edge": false,
+   "verdict": "Too few trades to judge (need 30)"
+  },
+  "by_year": [
+   {
+    "Year": 2026,
+    "Trades": 8,
+    "Win rate %": 75.0,
+    "Avg after costs %": 0.794
+   }
+  ]
+ },
+ "made": "2026-12-04 17:43 IST"
+}

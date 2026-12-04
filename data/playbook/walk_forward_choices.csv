@@ -1,0 +1,26 @@
+from,settings,train_avg_net_pct
+2024-12-05,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 2, no stop",0.5790
+2025-01-03,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 3, no stop",0.6206
+2025-02-03,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 3, stop 0.5×ATR",0.2880
+2025-03-04,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 2, no stop",0.6185
+2025-04-02,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 2, no stop",0.6006
+2025-05-01,"NIFTY open ≤ −0.5%, stock ≥ 1 pts below NIFTY, top 2, no stop",0.6260
+2025-05-30,"NIFTY open ≤ −0.5%, stock ≥ 1 pts below NIFTY, top 2, no stop",0.7586
+2025-06-30,"NIFTY open ≤ −0.5%, stock ≥ 1 pts below NIFTY, top 2, no stop",0.7313
+2025-07-29,"NIFTY open ≤ −0.5%, stock ≥ 1 pts below NIFTY, top 2, no stop",0.9724
+2025-08-27,"NIFTY open ≤ −0.5%, stock ≥ 1 pts below NIFTY, top 2, no stop",1.1073
+2025-09-25,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 2, no stop",1.0876
+2025-10-24,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 2, no stop",1.0876
+2025-11-24,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 2, no stop",1.0876
+2025-12-23,"NIFTY open ≤ −0.5%, stock ≥ 0 pts below NIFTY, top 2, no stop",0.9229
+2026-01-21,"NIFTY open ≤ −0.5%, stock ≥ 0.5 pts below NIFTY, top 3, stop 1×ATR",1.0303
+2026-02-19,"NIFTY open ≤ −0.3%, stock ≥ 1 pts below NIFTY, top 2, no stop",0.9211
+2026-03-20,"NIFTY open ≤ −0.8%, stock ≥ 0.5 pts below NIFTY, top 3, no stop",1.5507
+2026-04-20,"NIFTY open ≤ −0.8%, stock ≥ 1 pts below NIFTY, top 3, no stop",1.6958
+2026-05-19,"NIFTY open ≤ −0.8%, stock ≥ 1 pts below NIFTY, top 3, no stop",1.3858
+2026-06-17,"NIFTY open ≤ −0.8%, stock ≥ 1 pts below NIFTY, top 3, no stop",1.4211
+2026-07-16,"NIFTY open ≤ −0.8%, stock ≥ 1 pts below NIFTY, top 3, no stop",1.4211
+2026-08-14,"NIFTY open ≤ −0.8%, stock ≥ 0.5 pts below NIFTY, top 3, no stop",0.8827
+2026-09-14,"NIFTY open ≤ −0.8%, stock ≥ 1 pts below NIFTY, top 3, no stop",1.2926
+2026-10-13,"NIFTY open ≤ −0.8%, stock ≥ 1 pts below NIFTY, top 3, stop 1×ATR",1.1548
+2026-11-11,"NIFTY open ≤ −0.8%, stock ≥ 1 pts below NIFTY, top 3, stop 1×ATR",1.1548

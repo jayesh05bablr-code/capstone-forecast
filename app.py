@@ -95,6 +95,8 @@ moves = pd.DataFrame(story["moves"]).set_index("ticker")
 PLAIN = {
     "Intraday scalping": "Buy or sell short for minutes, not days. Every setup here is tested on real minute data with "
                          "every charge paid, and the page says plainly when none of them makes money.",
+    "Paper trading": "Practise real orders with virtual money at live prices: the same order screen as a broker, "
+                     "every charge, and a morning playbook that says when to trade, when to sit out, and how much to risk.",
     "Trade safely": "For beginners: set your loss limits first, check whether today's numbers beat the costs, "
                     "practise with virtual money, and see what the app's own past signals did after charges.",
     "Stock details": "The forecast for one stock, what pushed it up or down, and its price history.",
@@ -144,6 +146,8 @@ def _stock_details() -> None:
 ROUTES = {
     "Intraday scalping": ("Start", "Intraday scalping (main)", ":material/speed:", "scalping",
                           lambda: tab_scalping.render(preds)),
+    "Paper trading": ("Start", "Paper trading (practice)", ":material/swap_vert:", "paper",
+                      lambda: __import__("capstone.ui.tab_paper", fromlist=["render"]).render()),
     "Market terminal": ("Start", "Market terminal", ":material/grid_view:", "terminal",
                         lambda: __import__("capstone.ui.tab_terminal", fromlist=["render"]).render(preds, story)),
     "Today (start here)": ("Start", "Today (beginner's view)", ":material/today:", "today", lambda: home.render(preds, story, moves)),
